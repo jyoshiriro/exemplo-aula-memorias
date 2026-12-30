@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <title>Introdução aos tipos de memórias - Faculdade Sebrae</title>
+  <link rel="icon" type="image/png" href="assets/logo-faculdade.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="deck" aria-label="Apresentação: Introdução aos tipos de memórias">
+    <div class="stage" data-stage>
+
+      <!-- Slide 1 — Apresentação da Aula -->
+      <section class="slide slide--cover is-active" data-slide="1" data-type="cover" aria-label="Apresentação da aula">
+        <header class="slide__top">
+          <img class="brand" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <p class="course"><span class="course__mark" aria-hidden="true"></span>Bacharelado em Sistemas de Informação</p>
+        </header>
+
+        <div class="cover">
+          <div class="cover__copy">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Aula</p>
+            <h1 class="cover__title">
+              <span>Introdução <br> aos tipos</span>
+              <span></span>
+              <span>de <span class="history__key history__key--bright">memórias</span></span>
+            </h1>
+          </div>
+
+          <figure class="art">
+            <img class="art__img" src="assets/memorias-hq.svg" width="680" height="680"
+                 alt="Ilustração em quadrinhos: no alto, um pente de memória RAM sobre um estouro amarelo, com o rótulo RAM; embaixo, um SSD na frente de um disco rígido, com os rótulos SSD e HD; setas azuis com quadradinhos de dados ligam os dois.">
+          </figure>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>1/19</span>
+        </footer>
+      </section>
+
+      <!-- Slide 2 — Quanta memória? -->
+      <section class="slide slide--memory-q" data-slide="2" data-type="content" aria-label="Quanta memória?">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Introdução a memórias</p>
+            <h2 class="history__title">Quanta <span class="history__title-accent">memória</span>?</h2>
+          </div>
+        </header>
+
+        <div class="memory-q">
+          <div class="memory-q__hero">
+            <p class="memory-q__ask">
+              <span class="memory-q__ask-line memory-q__ask-line--2">Quanta <span class="history__key history__key--bright">memória</span></span>
+              <span class="memory-q__ask-line memory-q__ask-line--2">o seu <span class="history__key history__key--bright">computador</span> tem?</span>
+            </p>
+
+          </div>
+
+          <!--
+          <div class="memory-q__units-block">
+            <p class="memory-q__label">Unidades de memória</p>
+            <ul class="memory-q__units">
+              <li class="memory-q__unit memory-q__unit--kb">KB</li>
+              <li class="memory-q__unit memory-q__unit--mb">MB</li>
+              <li class="memory-q__unit memory-q__unit--gb">GB</li>
+              <li class="memory-q__unit memory-q__unit--tb">TB</li>
+            </ul>
+          </div>
+          -->
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>2/19</span>
+        </footer>
+      </section>
+
+      <!-- Slide 3 — Componentes x memória -->
+      <section class="slide slide--history slide--where" data-slide="3" data-type="questions" data-steps="4" data-step="0" aria-label="Componentes x memória">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Introdução a memórias</p>
+            <h2 class="history__title"><span class="history__title-accent">Componentes</span> <span class="history__text">x</span> memória</h2>
+          </div>
+        </header>
+
+        <div class="history where">
+          <ol class="history__list where__list" aria-live="polite">
+            <li class="history__item history__item--1">
+              <span class="history__text">Seu computador tem um <strong class="history__key">SSD/HD</strong>?</span>
+              <span class="where__media">
+                <img class="where__icon" src="assets/ssd.svg" width="220" height="160"
+                     alt="Pequena ilustração em quadrinhos de um SSD">
+              </span>
+            </li>
+            <li class="history__item history__item--4">
+              <span class="history__text">Seu computador tem um <strong class="history__key history__key--bright">processador</strong>?</span>
+              <span class="where__media">
+                <img class="where__icon where__icon--cpu" src="assets/processador.svg" width="220" height="176"
+                     alt="Pequena ilustração em quadrinhos de um processador">
+              </span>
+            </li>
+            <li class="history__item history__item--2">
+              <span class="history__text">Seu computador tem uma <strong class="history__key">placa de vídeo dedicada</strong>?</span>
+              <span class="where__media">
+                <img class="where__icon" src="assets/gpu.svg" width="220" height="160"
+                     alt="Pequena ilustração em quadrinhos de uma placa de vídeo">
+              </span>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>3/19</span>
+        </footer>
+      </section>
+
+      <!-- Slide 4 — Erro comum -->
+      <section class="slide slide--history slide--erro" data-slide="4" data-type="questions" data-steps="4" data-step="0" aria-label="Erro comum">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Introdução a memórias</p>
+            <h2 class="history__title">Erro <span class="history__title-accent">comum</span></h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <!-- Passos 2 e 3: bullets (a tela do Windows some) -->
+          <ol class="history__list erro__list" aria-live="polite">
+            <li class="history__item history__item--1">
+              <span class="history__text">A memória <strong class="history__key">RAM</strong>, na verdade, <strong class="history__key history__key--coral">NÃO</strong> é a única memória do computador</span>
+            </li>
+            <li class="history__item history__item--4">
+              <span class="history__text">E nem a <strong class="history__key">mais importante</strong>! 🤯</span>
+            </li>
+          </ol>
+
+          <!-- Passos 0 e 1: tela de configurações do Windows 11, exibida de cara (passo 1 destaca a memória) -->
+          <figure class="where__stage">
+            <div class="where__screen">
+              <img class="where__screen-img" src="assets/config-windows.svg" width="1360" height="730"
+                   alt="Tela de configurações do Windows 11, página Sistema > Sobre, com as especificações do dispositivo: nome do dispositivo Zé Buduia, processador Intel Core i7, 32.0 GB de memória instalada, IDs do dispositivo e especificações do Windows.">
+              <span class="where__spot" aria-hidden="true"></span>
+            </div>
+            <div class="where__zoom" aria-hidden="true"></div>
+            <!-- Balão de fala de HQ: aparece 1 s depois do destaque da memória -->
+            <p class="where__balloon">Aí sim, mano!<br>Meu computador tem <strong class="where__balloon-key">32GB</strong> de memória!</p>
+          </figure>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>4/19</span>
+        </footer>
+      </section>
+
+      <!-- Slide 5 — Categorias de memórias -->
+      <section class="slide slide--history slide--bullets-top" data-slide="5" data-type="questions" data-steps="3" data-step="0" aria-label="Categorias de memórias">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Introdução a memórias</p>
+            <h2 class="history__title">Categorias de <span class="history__title-accent">memórias</span></h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list" aria-live="polite">
+            <li class="history__item history__item--1">
+              <div class="history__text">
+                Memórias <strong class="history__key">primárias</strong>
+                <ul class="history__sub">
+                  <li>CPU a acessa <b>diretamente</b></li>
+                  <li>Para <b>trabalho</b> e <b>acesso rápido</b></li>
+                  <li><b>Voláteis</b> (exceção da <em class="history__em">ROM</em>)</li>
+                </ul>
+              </div>
+            </li>
+            <li class="history__item history__item--4">
+              <div class="history__text">
+                Memórias <strong class="history__key">secundárias</strong>
+                <ul class="history__sub">
+                  <li>CPU a acessa por meio de <b>controladores de E/S</b></li>
+                  <li>Para <b>armazenamento</b></li>
+                  <li><b>Não voláteis</b></li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>5/19</span>
+        </footer>
+      </section>
+
+      <!-- Slide 6 — Memórias Primárias -->
+      <section class="slide slide--history slide--bullets-top slide--primarias" data-slide="6" data-type="questions" data-steps="6" data-step="0" aria-label="Memórias Primárias">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Introdução a memórias</p>
+            <h2 class="history__title">Memórias <span class="history__title-accent">Primárias</span></h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list history__list--main" aria-live="polite">
+            <li class="history__item history__item--1">
+              <div class="history__text">
+                <strong class="history__key">Registradores</strong>
+                <ul class="history__sub">
+                  <li>Embutida na CPU para operações imediatas</li>
+                </ul>
+              </div>
+              <span class="bullet__media">
+                <img class="bullet__icon" src="assets/processador.svg" width="220" height="176"
+                     alt="Pequena ilustração em quadrinhos de um processador">
+              </span>
+            </li>
+            <li class="history__item history__item--4">
+              <div class="history__text">
+                <strong class="history__key">Cache (L1, L2, L3)</strong>
+                <ul class="history__sub">
+                  <li>Usada para evitar que o processador espere pela RAM</li>
+                </ul>
+              </div>
+              <span class="bullet__media">
+                <img class="bullet__icon" src="assets/cache.svg" width="220" height="176"
+                     alt="Pequena ilustração em quadrinhos de blocos de cache">
+              </span>
+            </li>
+            <li class="history__item history__item--1">
+              <div class="history__text">
+                <strong class="history__key">RAM</strong>
+                <ul class="history__sub">
+                  <li>Onde os programas em execução ficam</li>
+                </ul>
+              </div>
+              <span class="bullet__media">
+                <img class="bullet__icon" src="assets/ram.svg" width="220" height="160"
+                     alt="Pequena ilustração em quadrinhos de um pente de memória RAM">
+              </span>
+            </li>
+            <li class="history__item history__item--4">
+              <div class="history__text">
+                <strong class="history__key">ROM</strong> (ou <em class="history__em">Flash de firmware</em>)
+                <ul class="history__sub">
+                  <li>Guarda rotinas básicas de inicialização (BIOS) e não é volátil</li>
+                </ul>
+              </div>
+              <span class="bullet__media">
+                <img class="bullet__icon" src="assets/rom.svg" width="220" height="176"
+                     alt="Pequena ilustração em quadrinhos de um chip de memória ROM">
+              </span>
+            </li>
+          </ol>
+
+          <!-- Passo 5: os 4 primeiros somem e só a VRAM (menção honrosa) aparece -->
+          <div class="history__vram">
+            <ol class="history__list">
+            <li class="history__item history__item--1">
+              <div class="history__text">
+                <strong class="history__key">VRAM (GDDR)</strong> - <em class="history__em">menção honrosa</em>
+                <ul class="history__sub">
+                  <li>Memória de <strong class="history__key">placas de vídeo dedicadas</strong> para texturas, buffers e renderização gráfica</li>
+                </ul>
+              </div>
+              <span class="bullet__media">
+                <img class="bullet__icon" src="assets/gpu.svg" width="220" height="160"
+                     alt="Pequena ilustração em quadrinhos de uma placa de vídeo">
+              </span>
+            </li>
+            </ol>
+          </div>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>6/19</span>
+        </footer>
+      </section>
+
+      <!-- Slide 7 — Memórias Secundárias -->
+      <section class="slide slide--history slide--bullets-top slide--secundarias" data-slide="7" data-type="questions" data-steps="3" data-step="0" aria-label="Memórias Secundárias">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Introdução a memórias</p>
+            <h2 class="history__title">Memórias <span class="history__title-accent">Secundárias</span></h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list" aria-live="polite">
+            <li class="history__item history__item--1">
+              <div class="history__text">
+                <strong class="history__key">SSD/HD</strong>
+                <ul class="history__sub">
+                  <li>São os chamados <em class="history__em">"discos"</em>, onde os arquivos usados pelo SO ficam</li>
+                </ul>
+              </div>
+              <span class="bullet__media">
+                <img class="bullet__icon" src="assets/ssd.svg" width="220" height="160"
+                     alt="Pequena ilustração em quadrinhos de um SSD">
+              </span>
+            </li>
+            <li class="history__item history__item--4">
+              <div class="history__text">
+                <strong class="history__key">Mídias removíveis e externas</strong>
+                <ul class="history__sub">
+                  <li>Pendrives, cartões SD/microSD e discos externos</li>
+                </ul>
+              </div>
+              <span class="bullet__media">
+                <img class="bullet__icon" src="assets/pendrive.svg" width="220" height="160"
+                     alt="Pequena ilustração em quadrinhos de um pendrive">
+              </span>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>7/19</span>
+        </footer>
+      </section>
+
+      <!-- Slide 8 — Estão entendendo? 🤓 -->
+      <section class="slide slide--history slide--bullets-top" data-slide="8" data-type="questions" data-steps="2" data-step="0" aria-label="Estão entendendo?">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Introdução a memórias</p>
+            <h2 class="history__title">Estão <span class="history__title-accent">entendendo</span>? 🤓</h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list" aria-live="polite">
+            <li class="history__item history__item--1">
+              <span class="history__text">Vamos para um <em class="history__em">quiz</em> no <strong class="history__key">Kahoot</strong>!</span>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>8/19</span>
+        </footer>
+      </section>
+
+      <!-- Slide 9 — Custo x Velocidade -->
+      <section class="slide slide--memory-types" data-slide="9" data-type="content" aria-label="Custo x Velocidade">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Introdução a memórias</p>
+            <h2 class="history__title"><span class="history__title-accent">Custo</span> <span class="history__text">x</span> Velocidade</h2>
+          </div>
+        </header>
+
+        <figure class="types">
+          <img class="types__img" src="assets/tipos-memoria.svg" width="1400" height="660"
+               alt="Infográfico em pirâmide com a hierarquia das memórias, de cima para baixo: Registradores, Cache L1, Cache L2, Cache L3, Memória RAM, SSD e HDD (estes dois últimos em vermelho). À esquerda, uma seta azul para cima indica mais rápido, menor capacidade e maior custo por byte, com uma bolinha que sobe levando de 1 a 5 raios à esquerda (velocidade) e de 1 a 5 notas de dinheiro verdes à direita (preço). À direita, uma seta vermelha para baixo indica mais lento, maior capacidade e menor custo por byte, com uma bolinha que desce perdendo os ícones, de 5 até 1.">
+        </figure>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>9/19</span>
+        </footer>
+      </section>
+
+      <!-- Slide 10 — Cuidado na programação -->
+      <section class="slide slide--memory-q" data-slide="10" data-type="content" aria-label="Cuidado na programação">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Introdução a memórias</p>
+            <h2 class="history__title">Cuidado na <span class="history__title-accent">programação</span></h2>
+          </div>
+        </header>
+
+        <div class="memory-q">
+          <div class="memory-q__hero">
+            <p class="memory-q__ask">
+              <span class="memory-q__ask-line">Com qual memória</span>
+              <span class="memory-q__ask-line memory-q__ask-line--2">temos que nos preocupar mais</span>
+              <span class="memory-q__ask-line memory-q__ask-line--2">nos nossos <span class="memory-q__ask-accent">códigos</span>?</span>
+            </p>
+          </div>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>10/19</span>
+        </footer>
+      </section>
+
+      <!-- Slide 11 — Cuidado na programação (disco) -->
+      <section class="slide slide--history slide--bullets-top slide--cuidado" data-slide="11" data-type="questions" data-steps="2" data-step="0" aria-label="Cuidado na programação (disco)">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Introdução a memórias</p>
+            <h2 class="history__title">Cuidado na <span class="history__title-accent">programação</span> <span class="history__text">(disco)</span></h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list" aria-live="polite">
+            <li class="history__item history__item--1">
+              <div class="history__text">
+                Se o programa persiste muitos dados não voláteis
+                <ul class="history__sub">
+                  <li>Criação de arquivos, de logs e inserção de dados em bancos de dados</li>
+                  <li>Memória: <strong class="history__key">SSD/HD</strong></li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+
+          <!-- Passo 1: infográfico animado logo abaixo do bullet -->
+          <figure class="cuidado__art">
+            <img class="cuidado__img" data-src="assets/disco-cheio.svg" data-src-step="1" width="1360" height="440"
+                 alt="Infográfico animado: um programa envia pacotes de dados para um disco SSD/HD; a barra de capacidade vai enchendo célula a célula até lotar, quando surge o alerta vermelho 'No space left on device'.">
+          </figure>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>11/19</span>
+        </footer>
+      </section>
+
+
+      <!-- Slide 12 — Cuidado na programação (RAM) -->
+      <section class="slide slide--history slide--bullets-top slide--cuidado" data-slide="12" data-type="questions" data-steps="2" data-step="0" aria-label="Cuidado na programação (RAM)">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Introdução a memórias</p>
+            <h2 class="history__title">Cuidado na <span class="history__title-accent">programação</span> <span class="history__text">(RAM)</span></h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list" aria-live="polite">
+            <li class="history__item history__item--1">
+              <div class="history__text">
+                Se o programa não gerencia bem a criação de variáveis
+                <ul class="history__sub">
+                  <li>Memória: <strong class="history__key">RAM</strong></li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+
+          <!-- Passo 1: infográfico animado logo abaixo do bullet -->
+          <figure class="cuidado__art">
+            <img class="cuidado__img" data-src="assets/ram-cheia.svg" data-src-step="1" width="1360" height="440"
+                 alt="Infográfico animado: um programa envia pacotes de dados para um pente de memória RAM; a barra de capacidade vai enchendo célula a célula até lotar, quando surge o alerta vermelho 'Out of memory error'.">
+          </figure>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>12/19</span>
+        </footer>
+      </section>
+
+      <!-- Slide 13 — Estão entendendo? 🤓 -->
+      <section class="slide slide--history slide--bullets-top" data-slide="13" data-type="content" aria-label="Estão entendendo?">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Introdução a memórias</p>
+            <h2 class="history__title">Estão <span class="history__title-accent">entendendo</span>? 🤓</h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list">
+            <li class="history__item history__item--1">
+              <span class="history__text">Continuando o <em class="history__em">quiz</em> no <strong class="history__key">Kahoot</strong></span>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>13/19</span>
+        </footer>
+      </section>
+
+      <!-- Slide 14 — Podcast com o John von Neumann -->
+      <section class="slide slide--podcast podcast--9x16" data-slide="14" data-type="questions" data-steps="2" data-step="0" aria-label="Podcast com o John von Neumann">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Introdução a memórias</p>
+            <h2 class="history__title">Podcast com o <span class="history__title-accent">John von Neumann</span></h2>
+          </div>
+        </header>
+
+        <div class="podcast">
+          <div class="podcast__panel">
+            <p class="podcast__lead">Corte da entrevista 🎤 com<br><em class="history__em">von Neumann</em> no<br><strong class="history__key">Café com teu Python</strong></p>
+          </div>
+
+          <!-- Passo 1: o bullet some e o vídeo aparece e inicia sozinho -->
+          <figure class="podcast__figure">
+            <video class="podcast__video" data-slide-video data-play-at-step="1" src="assets/entrevista-completa-com-legendas.mp4"
+                   controls playsinline preload="metadata"
+                   aria-label="Corte da entrevista com John von Neumann no podcast Café com teu Python"></video>
+          </figure>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>14/19</span>
+        </footer>
+      </section>
+
+      <!-- Slide 15 — Demonstração de uso de memória -->
+      <section class="slide slide--history slide--bullets-top slide--demo" data-slide="15" data-type="content" aria-label="Demonstração de uso de memória">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Introdução a memórias</p>
+            <h2 class="history__title">Demonstração de uso de <span class="history__title-accent">memória</span></h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list" aria-live="polite">
+            <li class="history__item history__item--1">
+              <span class="history__text">Demonstrações de uso exagerado de memória em <strong class="history__key">C</strong> e em <strong class="history__key">Java</strong></span>
+            </li>
+            <li class="history__item history__item--4">
+              <span class="history__text">Códigos completos no portal</span>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>15/19</span>
+        </footer>
+      </section>
+      <!-- Slide 16 — Atividade prática -->
+      <section class="slide slide--history slide--bullets-top" data-slide="16" data-type="content" aria-label="Atividade prática">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Introdução a memórias</p>
+            <h2 class="history__title">Atividade <span class="history__title-accent">prática</span></h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list">
+            <li class="history__item history__item--1">
+              <div class="history__text">
+                Projeto para as próximas aulas (detalhes e backlog no portal)
+                <ul class="history__sub">
+                  <li>Mini banco chave-valor <b>híbrido</b>: índice na <strong class="history__key">memória</strong> e dados no <strong class="history__key">disco</strong></li>
+                  <li><strong class="history__key">2</strong> sprints com sprint review ao final de cada</li>
+                  <li>Grupos de <strong class="history__key">3</strong> ou <strong class="history__key">4</strong> pessoas</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>16/19</span>
+        </footer>
+      </section>
+
+      <!-- Slide 17 — E o quiz? -->
+      <section class="slide slide--history slide--bullets-top" data-slide="17" data-type="content" aria-label="E o quiz?">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Introdução a memórias</p>
+            <h2 class="history__title">E o <span class="history__title-accent">quiz</span>?</h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list">
+            <li class="history__item history__item--1">
+              <span class="history__text">Resultado do quiz 🏆️</span>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>17/19</span>
+        </footer>
+      </section>
+
+      <!-- Slide 18 — A seguir -->
+      <section class="slide slide--history slide--bullets-top" data-slide="18" data-type="content" aria-label="A seguir">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Introdução a memórias</p>
+            <h2 class="history__title">A seguir</h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list">
+            <li class="history__item history__item--1">
+              <div class="history__text">
+                Na próxima aula...
+                <ul class="history__sub">
+                  <li>Detalhes de funcionamento de cada tipo de memória</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>18/19</span>
+        </footer>
+      </section>
+
+      <!-- Slide 19 — Podcast com John von Neumann (pergunta off-topic) -->
+      <section class="slide slide--podcast podcast--9x16" data-slide="19" data-type="questions" data-steps="2" data-step="0" aria-label="Podcast com John von Neumann">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Introdução a memórias</p>
+            <h2 class="history__title">Podcast com <span class="history__title-accent">John von Neumann</span></h2>
+          </div>
+        </header>
+
+        <div class="podcast">
+          <div class="podcast__panel">
+            <p class="podcast__lead">Pergunta off-topic 🎤 para o<br><em class="history__em">von Neumann</em> no<br><strong class="history__key">Café com teu Python</strong></p>
+          </div>
+
+          <!-- Passo 1: o bullet some e o vídeo aparece e inicia sozinho -->
+          <figure class="podcast__figure">
+            <video class="podcast__video" data-slide-video data-play-at-step="1" src="assets/entrevista-piadinha-com-legendas.mp4"
+                   controls playsinline preload="metadata"
+                   aria-label="Pergunta off-topic para John von Neumann no podcast Café com teu Python"></video>
+          </figure>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>19/19</span>
+        </footer>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="deck.js"></script>
+</body>
+</html>

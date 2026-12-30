@@ -1,0 +1,1792 @@
+/* ==========================================================================
+   Programação Orientada a Objetos — Faculdade Sebrae
+   Paleta: fundo branco; azul #0042d9, azul vivo rgb(52, 67, 245),
+   coral #ff435b, céu rgb(64, 187, 255) e cinza rgb(64, 64, 64).
+   Palco lógico de 1600 × 900, escalado via JS (--scale).
+   ========================================================================== */
+
+/* Inter (variável, pesos 400–900) empacotada localmente. */
+@font-face {
+  font-family: "Inter";
+  src: url("assets/fonts/Inter-Variable-latin-ext.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("assets/fonts/Inter-Variable-latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --blue: #0042d9;
+  --blue-bright: rgb(64, 187, 255);
+  --coral: #ff435b;
+  --sky: rgb(64, 187, 255);
+  --gray: rgb(64, 64, 64);
+  --white: #ffffff;
+
+  --font: "Inter", "Helvetica Neue", "Segoe UI", "Droid Sans", Roboto, Helvetica, Arial, sans-serif;
+
+  --stage-w: 1600px;
+  --stage-h: 900px;
+  --scale: 1;
+  --pad-x: 76px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--white);
+  overflow: hidden;
+}
+
+body {
+  color: var(--gray);
+  font-family: var(--font);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+}
+
+::selection {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.deck {
+  position: fixed;
+  inset: 0;
+  background: var(--white);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  transform: translate(-50%, -50%) scale(var(--scale));
+  transform-origin: center center;
+  background: var(--white);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   Slides
+   -------------------------------------------------------------------------- */
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 44px var(--pad-x) 64px;
+  background: var(--white);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(22px);
+  transition:
+    opacity 0.28s ease,
+    transform 0.45s cubic-bezier(0.2, 0.75, 0.2, 1),
+    visibility 0s linear 0.45s;
+}
+
+.slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition:
+    opacity 0.4s ease 0.08s,
+    transform 0.55s cubic-bezier(0.2, 0.75, 0.2, 1) 0.05s,
+    visibility 0s linear 0s;
+}
+
+/* Meio-tom discreto no canto inferior esquerdo (textura de quadrinhos) */
+.slide::before {
+  content: "";
+  position: absolute;
+  left: -30px;
+  bottom: -50px;
+  width: 520px;
+  height: 340px;
+  background-image: radial-gradient(circle, rgba(64, 187, 255, 0.3) 2.2px, transparent 2.8px);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(ellipse at 20% 100%, #000 0%, transparent 68%);
+  mask-image: radial-gradient(ellipse at 20% 100%, #000 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.slide > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Topo e rodapé
+   -------------------------------------------------------------------------- */
+
+.slide__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  flex: none;
+  padding-top: 10px;
+}
+
+.brand {
+  display: block;
+  width: 380px;
+  height: auto;
+  flex: none;
+}
+
+.brand--sm {
+  width: 140px;
+}
+
+.slide__top--compact {
+  height: 48px;
+  align-items: center;
+}
+
+/* Slides 3 a 6: bloco "POO" + título no canto superior direito */
+.slide__top--titled {
+  height: auto;
+  align-items: flex-start;
+  padding-top: 4px;
+}
+
+.slide__heading {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  text-align: right;
+}
+
+.slide__heading .eyebrow {
+  margin: 0;
+}
+
+.slide__heading .history__title,
+.slide__heading .attrs__title {
+  font-size: 64px;
+  line-height: 1.04;
+}
+
+.course {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 12px 4px 0 0;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--gray);
+  white-space: nowrap;
+}
+
+.course__mark {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  background: var(--coral);
+  box-shadow: 11px 0 0 var(--sky);
+  margin-right: 12px;
+}
+
+.slide__footer {
+  position: absolute;
+  left: var(--pad-x);
+  right: 54px;
+  bottom: 28px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 20px;
+  pointer-events: none;
+}
+
+.page-number {
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--gray);
+}
+
+/* --------------------------------------------------------------------------
+   Slide 1 — Capa
+   -------------------------------------------------------------------------- */
+
+.cover {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 44px;
+  min-height: 0;
+  padding: 6px 0 14px;
+}
+
+.cover__copy {
+  min-width: 0;
+  padding-bottom: 12px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 30px;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.eyebrow__mark {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  background: var(--sky);
+  box-shadow: 12px 0 0 var(--coral);
+  margin-right: 12px;
+}
+
+.cover__title {
+  margin: 0;
+  font-weight: 800;
+  font-size: 118px;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--blue);
+}
+
+.cover__title > span {
+  display: block;
+  white-space: nowrap;
+}
+
+.cover__title > span:nth-child(2) {
+  color: var(--blue-bright);
+}
+
+.cover__title-accent {
+  color: var(--coral);
+}
+
+/* Logo do Método Booq (com carimbo Download) */
+.booq {
+  position: absolute;
+  left: 674px;
+  bottom: 39px;
+  width: 278px;
+  height: auto;
+  display: block;
+}
+
+/* Ilustração em quadrinhos */
+.art {
+  position: relative;
+  flex: none;
+  display: block;
+  width: 652px;
+  margin: 0;
+}
+
+.art__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Slide 2 — Vídeo do jogo
+   -------------------------------------------------------------------------- */
+
+.slide--video {
+  padding: 22px var(--pad-x) 64px;
+}
+
+.video-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+.game-video {
+  display: block;
+  width: 1344px;
+  height: 756px;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  background: #07184f;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+/* --------------------------------------------------------------------------
+   Slide 3 — POO: sigla e breve histórico
+   -------------------------------------------------------------------------- */
+
+.slide--history {
+  padding: 22px var(--pad-x) 64px;
+}
+
+.history {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 6px;
+}
+
+.history__title {
+  margin: 0;
+  font-weight: 800;
+  font-size: 78px;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--blue);
+}
+
+.history__title-accent {
+  color: var(--blue-bright);
+}
+
+.history__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history__item {
+  display: flex;
+  align-items: center;
+  padding: 24px 36px 24px 38px;
+  background: #f4f9ff;
+  border: 1px solid rgba(0, 66, 217, 0.1);
+  border-left: 8px solid var(--blue);
+  border-radius: 16px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0.75, 0.2, 1),
+    visibility 0s linear 0.35s;
+}
+
+.history__item--1 {
+  border-left-color: var(--blue);
+}
+
+.history__item--2 {
+  border-left-color: var(--blue-bright);
+}
+
+.history__item--3 {
+  border-left-color: var(--sky);
+}
+
+.history__item--4 {
+  border-left-color: var(--coral);
+}
+
+.history__text {
+  min-width: 0;
+  font-weight: 500;
+  font-size: 46px;
+  line-height: 1.18;
+  letter-spacing: -0.018em;
+  color: var(--gray);
+}
+
+.history__key {
+  font-weight: 800;
+  color: var(--blue);
+  letter-spacing: -0.022em;
+}
+
+.history__key--bright {
+  color: var(--blue-bright);
+}
+
+.history__em {
+  font-style: italic;
+  font-weight: 800;
+}
+
+.history__year {
+  font-weight: 800;
+  color: var(--coral);
+  white-space: nowrap;
+}
+
+/* Revelação progressiva: os itens aparecem conforme o estado (data-step)
+   definido pelo deck.js (clique ou seta para a direita). */
+.slide--history:not([data-step]) .history__item,
+.slide--history[data-step="1"] .history__item:nth-child(-n + 1),
+.slide--history[data-step="2"] .history__item:nth-child(-n + 2),
+.slide--history[data-step="3"] .history__item:nth-child(-n + 3),
+.slide--history[data-step="4"] .history__item:nth-child(-n + 4) {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.35s ease 0.12s,
+    transform 0.5s cubic-bezier(0.2, 0.75, 0.2, 1) 0.06s,
+    visibility 0s linear 0s;
+}
+
+/* --------------------------------------------------------------------------
+   Slide 5 — Atributos: exemplos
+   -------------------------------------------------------------------------- */
+
+.slide--attrs {
+  padding: 22px var(--pad-x) 64px;
+}
+
+.attrs {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding-bottom: 4px;
+}
+
+.attrs__figure {
+  flex: none;
+  width: 560px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.attrs__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.attrs__caption {
+  margin: 0;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--gray);
+  text-align: center;
+}
+
+.attrs__caption strong {
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.attrs__panel {
+  flex: 1;
+  min-width: 0;
+}
+
+.attrs__title {
+  margin: 0;
+  font-weight: 800;
+  font-size: 64px;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--blue);
+}
+
+.attrs__title-accent {
+  color: var(--blue-bright);
+}
+
+.attrs__label {
+  margin: 0 0 14px;
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.attrs__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attrs__item {
+  display: flex;
+  align-items: center;
+  padding: 14px 28px;
+  background: #f4f9ff;
+  border: 1px solid rgba(0, 66, 217, 0.1);
+  border-left: 7px solid var(--blue);
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 38px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--gray);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0.75, 0.2, 1),
+    visibility 0s linear 0.35s;
+}
+
+/* Revelação progressiva: cada atributo aparece conforme o estado
+   (data-step) definido pelo deck.js (clique ou seta para a direita). */
+.slide--attrs[data-step="1"] .attrs__item:nth-child(-n + 1),
+.slide--attrs[data-step="2"] .attrs__item:nth-child(-n + 2),
+.slide--attrs[data-step="3"] .attrs__item:nth-child(-n + 3),
+.slide--attrs[data-step="4"] .attrs__item:nth-child(-n + 4),
+.slide--attrs[data-step="5"] .attrs__item:nth-child(-n + 5) {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.35s ease 0.12s,
+    transform 0.5s cubic-bezier(0.2, 0.75, 0.2, 1) 0.06s,
+    visibility 0s linear 0s;
+}
+
+.attrs__item--1 {
+  border-left-color: var(--blue);
+}
+
+.attrs__item--2 {
+  border-left-color: var(--blue-bright);
+}
+
+.attrs__item--3 {
+  border-left-color: var(--sky);
+}
+
+.attrs__item--4 {
+  border-left-color: var(--coral);
+}
+
+.attrs__item--5 {
+  border-left-color: var(--blue);
+}
+
+/* Sub-itens e observações dentro dos cartões */
+.history__sub {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history__sub li {
+  position: relative;
+  padding-left: 30px;
+  font-weight: 500;
+  font-size: 29px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--gray);
+}
+
+.history__sub li::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  background: var(--sky);
+  transform: rotate(45deg);
+}
+
+.history__aside {
+  margin: 12px 0 0;
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--gray);
+}
+
+.inline-code {
+  font-family: "JetBrains Mono", "Fira Code", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace;
+  font-size: 0.86em;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 8px;
+  background: rgba(0, 66, 217, 0.08);
+  color: var(--blue);
+}
+
+/* Slide 12: cada sub-bullet também é revelado individualmente */
+.slide--instances .history__sub li {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.3s cubic-bezier(0.2, 0.75, 0.2, 1),
+    visibility 0s linear 0.3s;
+}
+
+/* No Slide 12 o 2º bullet só entra no último estado (4). */
+.slide--instances[data-step="2"] .history__item:nth-child(2),
+.slide--instances[data-step="3"] .history__item:nth-child(2) {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0.75, 0.2, 1),
+    visibility 0s linear 0.35s;
+}
+
+.slide--instances[data-step="2"] .history__sub li:nth-child(1),
+.slide--instances[data-step="3"] .history__sub li:nth-child(-n + 2),
+.slide--instances[data-step="4"] .history__sub li:nth-child(-n + 2) {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.35s ease 0.1s,
+    transform 0.4s cubic-bezier(0.2, 0.75, 0.2, 1) 0.05s,
+    visibility 0s linear 0s;
+}
+
+/* Links clicáveis dentro dos cartões (não avançam o slide) */
+.deck-link {
+  color: var(--blue);
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+  transition: color 0.15s ease;
+}
+
+.deck-link:hover {
+  color: var(--coral);
+}
+
+.deck-link:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* Nota secundária abaixo de uma lista de cartões */
+.history__note {
+  margin: 22px 0 0 12px;
+  font-weight: 500;
+  font-size: 27px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--gray);
+}
+
+/* --------------------------------------------------------------------------
+   Slide 8 — Exemplo de classe (código)
+   -------------------------------------------------------------------------- */
+
+.slide--code {
+  padding: 22px var(--pad-x) 64px;
+}
+
+.code-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 4px;
+}
+
+.code {
+  margin: 0;
+  padding: 24px 44px 26px 38px;
+  background: #f4f9ff;
+  border: 1px solid rgba(0, 66, 217, 0.1);
+  border-left: 8px solid var(--blue);
+  border-radius: 16px;
+  font-family: "JetBrains Mono", "Fira Code", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace;
+  font-size: 28px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--gray);
+  white-space: pre;
+  tab-size: 2;
+}
+
+.code code {
+  font-family: inherit;
+}
+
+.tok-k {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.tok-t {
+  color: rgb(52, 67, 245);
+  font-weight: 600;
+}
+
+.tok-c {
+  color: rgba(64, 64, 64, 0.62);
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   Slide 9 — Como modelar uma classe sem código?
+   -------------------------------------------------------------------------- */
+
+.slide--model {
+  padding: 22px var(--pad-x) 64px;
+}
+
+.model {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 56px;
+  padding-bottom: 4px;
+}
+
+.model__panel {
+  flex: 1;
+  min-width: 0;
+  max-width: 660px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0.75, 0.2, 1),
+    visibility 0s linear 0.35s;
+}
+
+/* O texto aparece no 1º clique/seta; o diagrama, no 2º. */
+.slide--model[data-step="1"] .model__panel,
+.slide--model[data-step="2"] .model__panel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.35s ease 0.12s,
+    transform 0.6s cubic-bezier(0.2, 0.75, 0.2, 1) 0.06s,
+    visibility 0s linear 0s;
+}
+
+.model__lead {
+  margin: 0;
+  padding: 26px 34px;
+  background: #f4f9ff;
+  border: 1px solid rgba(0, 66, 217, 0.1);
+  border-left: 8px solid var(--blue);
+  border-radius: 16px;
+  font-weight: 500;
+  font-size: 42px;
+  line-height: 1.18;
+  letter-spacing: -0.018em;
+  color: var(--gray);
+}
+
+.model__note {
+  margin: 22px 0 0 12px;
+  font-weight: 500;
+  font-size: 27px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--gray);
+}
+
+.model__note em {
+  font-style: italic;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.model__figure {
+  flex: none;
+  width: 640px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0.75, 0.2, 1),
+    visibility 0s linear 0.35s;
+}
+
+/* O diagrama só aparece após o 2º clique (ou seta para a direita). */
+.slide--model[data-step="2"] .model__figure {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.35s ease 0.12s,
+    transform 0.5s cubic-bezier(0.2, 0.75, 0.2, 1) 0.06s,
+    visibility 0s linear 0s;
+}
+
+.model__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Slide 15 — Podcast com o criador da C
+   -------------------------------------------------------------------------- */
+
+.slide--podcast {
+  padding: 22px var(--pad-x) 64px;
+}
+
+.podcast {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding-bottom: 4px;
+}
+
+.podcast__panel {
+  grid-area: 1 / 1;
+  width: 100%;
+  max-width: 820px;
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0.75, 0.2, 1),
+    visibility 0s linear 0.35s;
+}
+
+/* Após a ação (estado 1), o bullet some para dar lugar ao vídeo. */
+.slide--podcast[data-step="1"] .podcast__panel {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-14px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0.75, 0.2, 1),
+    visibility 0s linear 0.35s;
+}
+
+.podcast__lead {
+  margin: 0;
+  padding: 28px 36px;
+  background: #f4f9ff;
+  border: 1px solid rgba(0, 66, 217, 0.1);
+  border-left: 8px solid var(--blue);
+  border-radius: 16px;
+  font-weight: 500;
+  font-size: 46px;
+  line-height: 1.24;
+  letter-spacing: -0.018em;
+  color: var(--gray);
+}
+
+.podcast__figure {
+  grid-area: 1 / 1;
+  margin: 0;
+  width: 480px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0.75, 0.2, 1),
+    visibility 0s linear 0.35s;
+}
+
+/* O vídeo só aparece (e é iniciado) após ação — estado 1. */
+.slide--podcast[data-step="1"] .podcast__figure {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.35s ease 0.12s,
+    transform 0.5s cubic-bezier(0.2, 0.75, 0.2, 1) 0.06s,
+    visibility 0s linear 0s;
+}
+
+.podcast__video {
+  display: block;
+  width: 480px;
+  height: 640px;
+  max-width: 100%;
+  max-height: 100%;
+  background: #07184f;
+  border-radius: 14px;
+  object-fit: contain;
+}
+
+/* --------------------------------------------------------------------------
+   Slide 16 — Linguagens POO
+   -------------------------------------------------------------------------- */
+
+.slide--languages {
+  padding: 22px var(--pad-x) 64px;
+}
+
+.languages {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 36px;
+  padding-bottom: 6px;
+}
+
+.languages__lead {
+  margin: 0;
+  padding: 26px 34px;
+  background: #f4f9ff;
+  border: 1px solid rgba(0, 66, 217, 0.1);
+  border-left: 8px solid var(--blue);
+  border-radius: 16px;
+  font-weight: 500;
+  font-size: 42px;
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+  color: var(--gray);
+}
+
+.languages__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.languages__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 22px 16px 26px;
+  background: #f4f9ff;
+  border: 1px solid rgba(0, 66, 217, 0.1);
+  border-left: 7px solid var(--blue);
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--gray);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.3s cubic-bezier(0.2, 0.75, 0.2, 1),
+    visibility 0s linear 0.3s;
+}
+
+.languages__logo {
+  display: block;
+  flex: none;
+  width: 58px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.languages__item--1 { border-left-color: var(--blue); }
+.languages__item--2 { border-left-color: rgb(52, 67, 245); }
+.languages__item--3 { border-left-color: var(--sky); }
+.languages__item--4 { border-left-color: var(--coral); }
+.languages__item--5 { border-left-color: var(--blue); }
+.languages__item--6 { border-left-color: rgb(52, 67, 245); }
+.languages__item--7 { border-left-color: var(--sky); }
+.languages__item--8 { border-left-color: var(--coral); }
+
+/* Revelação: após a ação (estado 1), as linguagens aparecem em cascata,
+   uma a cada 0,75 s. */
+.slide--languages[data-step="1"] .languages__item {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s cubic-bezier(0.2, 0.75, 0.2, 1),
+    visibility 0s linear 0s;
+}
+
+.slide--languages[data-step="1"] .languages__item:nth-child(1) { transition-delay: 0s; }
+.slide--languages[data-step="1"] .languages__item:nth-child(2) { transition-delay: 0.75s; }
+.slide--languages[data-step="1"] .languages__item:nth-child(3) { transition-delay: 1.5s; }
+.slide--languages[data-step="1"] .languages__item:nth-child(4) { transition-delay: 2.25s; }
+.slide--languages[data-step="1"] .languages__item:nth-child(5) { transition-delay: 3s; }
+.slide--languages[data-step="1"] .languages__item:nth-child(6) { transition-delay: 3.75s; }
+.slide--languages[data-step="1"] .languages__item:nth-child(7) { transition-delay: 4.5s; }
+.slide--languages[data-step="1"] .languages__item:nth-child(8) { transition-delay: 5.25s; }
+
+/* --------------------------------------------------------------------------
+   Estrutura para slides de perguntas/estados (reaproveitada do deck anterior)
+   -------------------------------------------------------------------------- */
+
+.qa {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.question {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(30px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s steps(5, end),
+    visibility 0s linear 0.3s;
+}
+
+.question.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition:
+    opacity 0.3s ease 0.14s,
+    transform 0.55s steps(7, end) 0.08s,
+    visibility 0s linear 0s;
+}
+
+/* --------------------------------------------------------------------------
+   Acessibilidade: menos movimento
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .slide.is-active,
+  .question,
+  .question.is-active,
+  .history__item,
+  .history__sub li,
+  .attrs__item,
+  .model__panel,
+  .model__figure,
+  .podcast__panel,
+  .podcast__figure,
+  .languages__item {
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* ==========================================================================
+   Aula 02 — Introdução aos tipos de memórias
+   (reaproveita a base acima: palco, capa, cabeçalho, rodapé e numeração)
+   ========================================================================== */
+
+/* Slide 1 — Capa: reaproveita .cover/.art do modelo anterior; o título usa
+   o acento coral já previsto em .cover__title-accent. */
+
+/* --------------------------------------------------------------------------
+   Slide 2 — Quanta memória?
+   -------------------------------------------------------------------------- */
+
+.slide--memory-q {
+  padding: 22px var(--pad-x) 64px;
+}
+
+.memory-q {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 26px;
+  /* Meio do caminho entre a posição centralizada e o topo (80px). */
+  padding-top: 173px;
+  padding-bottom: 4px;
+}
+
+.memory-q__hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 44px;
+}
+
+.memory-q__ask {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-weight: 800;
+  font-size: 88px;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--blue);
+}
+
+.memory-q__ask-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.memory-q__ask-line--2 {
+  color: var(--gray);
+}
+
+.memory-q__ask-accent {
+  color: var(--coral);
+}
+
+.memory-q__art {
+  flex: none;
+  width: 430px;
+  margin: 0;
+}
+
+.memory-q__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Escadinha das unidades: quanto maior a unidade, maior o cartão. */
+.memory-q__units-block {
+  padding-left: 6px;
+}
+
+.memory-q__label {
+  margin: 0 0 12px;
+  font-weight: 800;
+  font-size: 21px;
+  line-height: 1;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.memory-q__units {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.memory-q__unit {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34em 0.66em;
+  background: #f4f9ff;
+  border: 1px solid rgba(0, 66, 217, 0.1);
+  border-left: 7px solid var(--blue);
+  border-radius: 14px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--gray);
+}
+
+.memory-q__unit--kb {
+  font-size: 32px;
+  border-left-color: var(--coral);
+}
+
+.memory-q__unit--mb {
+  font-size: 42px;
+  border-left-color: var(--sky);
+}
+
+.memory-q__unit--gb {
+  font-size: 54px;
+  border-left-color: rgb(52, 67, 245);
+}
+
+.memory-q__unit--tb {
+  font-size: 68px;
+  border-left-color: var(--blue);
+}
+
+/* --------------------------------------------------------------------------
+   Slide 3 — Componentes x memória
+   Passos (ação por clique / seta): 1, 2 e 3 revelam os três bullets
+   (SSD/HD, processador e placa de vídeo dedicada), cada um com seu ícone.
+   -------------------------------------------------------------------------- */
+
+.slide--where .history {
+  display: grid;
+  place-items: center;
+}
+
+.where__list {
+  grid-area: 1 / 1;
+  width: 100%;
+  gap: 20px;
+}
+
+.slide--where .history__item {
+  justify-content: space-between;
+  gap: 32px;
+  padding: 20px 30px 20px 38px;
+}
+
+.slide--where .history__text {
+  flex: 1;
+  font-size: 46px;
+}
+
+.where__media {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 196px;
+  height: 148px;
+}
+
+.where__icon {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Tela de configurações do Windows 11 (assets/config-windows.svg),
+   usada no início do slide 4. */
+.where__stage {
+  grid-area: 1 / 1;
+  position: relative;
+  width: 1240px;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0.75, 0.2, 1),
+    visibility 0s linear 0.35s;
+}
+
+/* No slide 4 a tela aparece logo de cara (passos 0 e 1) e some nos
+   passos 2 e 3, quando os bullets entram. */
+.slide--erro[data-step="0"] .where__stage,
+.slide--erro[data-step="1"] .where__stage {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.4s ease 0.1s,
+    transform 0.55s cubic-bezier(0.2, 0.75, 0.2, 1) 0.06s,
+    visibility 0s linear 0s;
+}
+
+.where__screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.where__screen-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Holofote na linha "Installed RAM 32.0 GB": o box-shadow gigante escurece
+   todo o restante da tela. */
+.where__spot {
+  position: absolute;
+  left: 312px;
+  top: 222px;
+  width: 881px;
+  height: 37px;
+  border: 3px solid #f7f183;
+  border-radius: 10px;
+  background: rgba(247, 241, 131, 0.16);
+  box-shadow: 0 0 0 1600px rgba(7, 24, 79, 0.78);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.slide--erro[data-step="1"] .where__spot {
+  opacity: 1;
+}
+
+/* Zoom ampliado da linha da memória (o próprio SVG ampliado como fundo),
+   com sombra dura + sombra suave. */
+.where__zoom {
+  position: absolute;
+  left: 240px;
+  top: 322px;
+  width: 734px;
+  height: 103px;
+  border: 4px solid #07184f;
+  border-radius: 16px;
+  background-color: #f4f9ff;
+  background-image: url("assets/config-windows.svg");
+  background-repeat: no-repeat;
+  /* zoom de 2,6× sobre a região "Installed RAM 32.0 GB" do SVG */
+  background-size: 3224px 1730.6px;
+  background-position: -820.2px -568.9px;
+  box-shadow:
+    12px 14px 0 #07184f,
+    0 26px 50px rgba(7, 24, 79, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px) scale(0.94);
+  transform-origin: 29% 0%;
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0.75, 0.2, 1),
+    visibility 0s linear 0.35s;
+  pointer-events: none;
+}
+
+.where__zoom::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 201px;
+  width: 18px;
+  height: 18px;
+  background: #f4f9ff;
+  border-top: 4px solid #07184f;
+  border-left: 4px solid #07184f;
+  border-radius: 4px 0 0 0;
+  transform: rotate(45deg);
+}
+
+.slide--erro[data-step="1"] .where__zoom {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.35s ease 0.3s,
+    transform 0.5s cubic-bezier(0.2, 0.75, 0.2, 1) 0.24s,
+    visibility 0s linear 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .where__stage,
+  .where__spot,
+  .where__zoom {
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Padrão dos slides com bullets (lista de cartões): a lista fica alinhada ao
+   topo, logo abaixo do cabeçalho, em vez de centralizada verticalmente.
+   Reaproveite a classe .slide--bullets-top nos próximos slides de bullets.
+   -------------------------------------------------------------------------- */
+
+.slide--history.slide--bullets-top .history {
+  justify-content: flex-start;
+  padding-top: 80px;
+}
+
+/* --------------------------------------------------------------------------
+   Slide 4 — Erro comum
+   Passos: 0 mostra a tela do Windows 11 logo de cara; 1 destaca a linha da
+   memória com zoom de sombra e escurece o resto; 2 e 3 revelam os dois
+   bullets (a tela some para dar lugar a eles).
+   -------------------------------------------------------------------------- */
+
+.slide--erro .history {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+}
+
+/* Os bullets ficam no topo do slide, como nos demais slides de bullets. */
+.slide--erro .erro__list {
+  grid-area: 1 / 1;
+  width: 100%;
+  justify-self: stretch;
+  align-self: start;
+  padding-top: 80px;
+}
+
+/* Os bullets só aparecem nos passos 2 (o 1º) e 3 (os dois). Os seletores
+   vencem as regras gerais de revelação por passo. */
+.slide--history.slide--erro[data-step="1"] .erro__list .history__item,
+.slide--history.slide--erro[data-step="2"] .erro__list .history__item:nth-child(2) {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+}
+
+/* 42px mantém cada bullet em uma única linha dentro do cartão */
+.slide--erro .history__text {
+  font-size: 42px;
+}
+
+/* Destaque de alerta (coral) para a palavra "NÃO" */
+.history__key--coral {
+  color: var(--coral);
+}
+
+/* --------------------------------------------------------------------------
+   Slide 8 — Custo x Velocidade das memórias (pirâmide em SVG, aparece de imediato)
+   -------------------------------------------------------------------------- */
+
+.slide--memory-types {
+  padding: 22px var(--pad-x) 64px;
+}
+
+.types {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding-bottom: 2px;
+}
+
+.types__img {
+  display: block;
+  width: 1400px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Slides 6 e 7 — Memórias Primárias / Secundárias
+   Bullets com uma ilustração pequena à direita (padrão do slide 3).
+   -------------------------------------------------------------------------- */
+
+.bullet__media {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 176px;
+  height: 112px;
+}
+
+.bullet__icon {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Slide 6 — Memórias Primárias */
+.slide--primarias .history {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: start center;
+}
+
+.slide--primarias .history__list--main,
+.slide--primarias .history__vram {
+  grid-area: 1 / 1;
+  width: 100%;
+}
+
+.slide--primarias .history__list {
+  gap: 14px;
+}
+
+.slide--primarias .history__item {
+  justify-content: space-between;
+  gap: 26px;
+  padding: 14px 28px 14px 36px;
+}
+
+.slide--primarias .history__text {
+  flex: 1;
+  min-width: 0;
+  font-size: 42px;
+}
+
+.slide--primarias .history__sub {
+  margin-top: 6px;
+}
+
+.slide--primarias .history__sub li {
+  font-size: 26px;
+}
+
+.slide--primarias .bullet__media {
+  width: 168px;
+  height: 108px;
+}
+
+/* A VRAM (em .history__vram) só aparece no passo 5; nos passos 1–4 fica
+   escondida (os seletores vencem as regras gerais de revelação por passo). */
+.slide--history.slide--primarias[data-step="1"] .history__vram .history__item,
+.slide--history.slide--primarias[data-step="2"] .history__vram .history__item,
+.slide--history.slide--primarias[data-step="3"] .history__vram .history__item,
+.slide--history.slide--primarias[data-step="4"] .history__vram .history__item {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+}
+
+/* Passo 5: os 4 primeiros bullets somem e aparece só a VRAM. */
+.slide--history.slide--primarias[data-step="5"] .history__list--main .history__item {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-16px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0.75, 0.2, 1),
+    visibility 0s linear 0.35s;
+}
+
+.slide--history.slide--primarias[data-step="5"] .history__vram .history__item {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.35s ease 0.22s,
+    transform 0.5s cubic-bezier(0.2, 0.75, 0.2, 1) 0.16s,
+    visibility 0s linear 0s;
+}
+
+/* Slide 7 — Memórias Secundárias */
+.slide--secundarias .history__list {
+  gap: 20px;
+}
+
+.slide--secundarias .history__item {
+  justify-content: space-between;
+  gap: 28px;
+  padding: 22px 30px 22px 38px;
+}
+
+.slide--secundarias .history__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.slide--secundarias .history__sub {
+  margin-top: 10px;
+}
+
+.slide--secundarias .bullet__media {
+  width: 196px;
+  height: 124px;
+}
+
+/* --------------------------------------------------------------------------
+   Slides 10 e 11 — Cuidado na programação (disco / RAM)
+   Passo 0: o bullet aparece no topo (sempre visível); passo 1: surge o
+   infográfico animado logo abaixo dele.
+   -------------------------------------------------------------------------- */
+
+.slide--cuidado .history__item {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  padding: 16px 30px 16px 36px;
+}
+
+.slide--cuidado .history__text {
+  font-size: 40px;
+}
+
+.slide--cuidado .history__sub {
+  margin-top: 6px;
+}
+
+.slide--cuidado .history__sub li {
+  font-size: 25px;
+}
+
+.cuidado__art {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0.75, 0.2, 1),
+    visibility 0s linear 0.35s;
+}
+
+.slide--cuidado[data-step="1"] .cuidado__art {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.4s ease 0.1s,
+    transform 0.55s cubic-bezier(0.2, 0.75, 0.2, 1) 0.06s,
+    visibility 0s linear 0s;
+}
+
+.cuidado__img {
+  display: block;
+  width: 1360px;
+  max-width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cuidado__art {
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Slide 12 — Podcast com o John von Neumann
+   Reaproveita .slide--podcast do modelo; o vídeo desta aula é 9:16
+   (720 × 1280), então a caixa do vídeo é ajustada à proporção.
+   -------------------------------------------------------------------------- */
+
+.slide--podcast.podcast--9x16 .podcast__figure {
+  width: 396px;
+}
+
+.slide--podcast.podcast--9x16 .podcast__video {
+  width: 396px;
+  height: 704px;
+}
+
+/* --------------------------------------------------------------------------
+   Slide 4 — balão de fala de HQ no passo 1 (zoom da memória)
+   Aparece 1 s depois de o destaque entrar (transition-delay de 1 s).
+   -------------------------------------------------------------------------- */
+
+.where__balloon {
+  position: absolute;
+  left: 460px;
+  top: 452px;
+  width: 680px;
+  margin: 0;
+  padding: 18px 26px 20px;
+  background: #ffffff;
+  border: 4.5px solid #07184f;
+  border-radius: 28px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: #07184f;
+  text-align: center;
+  box-shadow: 10px 12px 0 #07184f;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.9);
+  transition:
+    opacity 0.2s ease,
+    transform 0.25s cubic-bezier(0.2, 0.75, 0.2, 1),
+    visibility 0s linear 0.25s;
+  pointer-events: none;
+}
+
+/* Rabicho do balão apontando para o cartão de zoom */
+.where__balloon::before {
+  content: "";
+  position: absolute;
+  top: -21px;
+  left: 196px;
+  width: 32px;
+  height: 32px;
+  background: #ffffff;
+  border-top: 4.5px solid #07184f;
+  border-left: 4.5px solid #07184f;
+  border-top-left-radius: 6px;
+  transform: rotate(45deg);
+}
+
+.where__balloon-key {
+  color: var(--blue);
+}
+
+.slide--erro[data-step="1"] .where__balloon {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.3s ease 1s,
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 1s,
+    visibility 0s linear 1s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .where__balloon,
+  .slide--erro[data-step="1"] .where__balloon {
+    transition-duration: 0.01s !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Slide 13 — Demonstração de uso de memória (aparece de imediato)
+   -------------------------------------------------------------------------- */
+
+.slide--demo .history__list {
+  gap: 18px;
+}
+
+.slide--demo .history__text {
+  font-size: 44px;
+}

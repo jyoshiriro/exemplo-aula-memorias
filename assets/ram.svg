@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" width="220" height="160" role="img" aria-labelledby="ramIconTitle ramIconDesc">
+  <title id="ramIconTitle">Memória RAM</title>
+  <desc id="ramIconDesc">Pequena ilustração em quadrinhos de um pente de memória RAM: placa retangular clara com três chips escuros e contatos dourados na base.</desc>
+
+  <g transform="translate(110 80)">
+    <rect x="-60" y="-23" width="132" height="60" rx="14" fill="#07184f"/>
+    <rect x="-66" y="-30" width="132" height="60" rx="12" fill="#e3ecf8" stroke="#07184f" stroke-width="5"/>
+    <rect x="-60" y="-25" width="120" height="5" rx="2.5" fill="#ffffff" opacity=".7"/>
+    <rect x="-56" y="-22" width="32" height="26" rx="4" fill="#07184f"/><rect x="-50" y="-16" width="20" height="3.5" rx="1.7" fill="#ffffff" opacity=".4"/><rect x="-50" y="-9" width="12" height="3.5" rx="1.7" fill="#ffffff" opacity=".4"/><rect x="-16" y="-22" width="32" height="26" rx="4" fill="#07184f"/><rect x="-10" y="-16" width="20" height="3.5" rx="1.7" fill="#ffffff" opacity=".4"/><rect x="-10" y="-9" width="12" height="3.5" rx="1.7" fill="#ffffff" opacity=".4"/><rect x="24" y="-22" width="32" height="26" rx="4" fill="#07184f"/><rect x="30" y="-16" width="20" height="3.5" rx="1.7" fill="#ffffff" opacity=".4"/><rect x="30" y="-9" width="12" height="3.5" rx="1.7" fill="#ffffff" opacity=".4"/>
+    <rect x="-58" y="11" width="11" height="16" rx="2" fill="#f7f183" stroke="#07184f" stroke-width="2.5"/><rect x="-43" y="11" width="11" height="16" rx="2" fill="#f7f183" stroke="#07184f" stroke-width="2.5"/><rect x="-28" y="11" width="11" height="16" rx="2" fill="#f7f183" stroke="#07184f" stroke-width="2.5"/><rect x="-13" y="11" width="11" height="16" rx="2" fill="#f7f183" stroke="#07184f" stroke-width="2.5"/><rect x="2" y="11" width="11" height="16" rx="2" fill="#f7f183" stroke="#07184f" stroke-width="2.5"/><rect x="17" y="11" width="11" height="16" rx="2" fill="#f7f183" stroke="#07184f" stroke-width="2.5"/><rect x="32" y="11" width="11" height="16" rx="2" fill="#f7f183" stroke="#07184f" stroke-width="2.5"/><rect x="47" y="11" width="11" height="16" rx="2" fill="#f7f183" stroke="#07184f" stroke-width="2.5"/>
+  </g>
+</svg>

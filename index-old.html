@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <title>Programação Orientada a Objetos — Faculdade Sebrae</title>
+  <link rel="icon" type="image/png" href="assets/logo-faculdade.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="deck" aria-label="Apresentação: Programação Orientada a Objetos">
+    <div class="stage" data-stage>
+
+      <!-- Slide 1 — Apresentação da Aula -->
+      <section class="slide slide--cover is-active" data-slide="1" data-type="cover" aria-label="Apresentação da aula">
+        <header class="slide__top">
+          <img class="brand" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <p class="course"><span class="course__mark" aria-hidden="true"></span>Bacharelado em Sistemas de Informação</p>
+        </header>
+
+        <div class="cover">
+          <div class="cover__copy">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Aula</p>
+            <h1 class="cover__title">
+              <span>Programação</span>
+              <span>Orientada</span>
+              <span>a Objetos</span>
+            </h1>
+          </div>
+
+          <figure class="art">
+            <img class="art__img" src="assets/poo-hq.svg" width="680" height="680"
+                 alt="Infográfico de programação orientada a objetos: no centro, um cachorro; ao redor, três selos ligados a ele por setas — Classe (cão), Atributos (altura, peso e comida) e Métodos (correr, brincar e comer).">
+          </figure>
+        </div>
+
+        <img class="booq" src="assets/booq.svg" width="792" height="405"
+             alt="Logo do Método Booq com o carimbo Download">
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>1/21</span>
+        </footer>
+      </section>
+
+      <!-- Slide 2 — Como programar um jogo como esse? -->
+      <section class="slide slide--video" data-slide="2" data-type="video" aria-label="Como programar um jogo como esse?">
+        <header class="slide__top slide__top--compact">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+        </header>
+
+        <div class="video-stage">
+          <video class="game-video" data-slide-video data-volume="0.25" src="assets/jogo.mp4" controls autoplay loop playsinline preload="auto"
+                 aria-label="Vídeo de uma partida de jogo de estratégia em andamento"></video>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>2/21</span>
+        </footer>
+      </section>
+
+      <!-- Slide 3 — POO: Sigla e breve histórico -->
+      <section class="slide slide--history" data-slide="3" data-type="questions" data-steps="5" data-step="0" aria-label="POO: sigla e breve histórico">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>POO</p>
+            <h2 class="history__title">Sigla e <span class="history__title-accent">breve histórico</span></h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list" aria-live="polite">
+            <li class="history__item history__item--1">
+              <span class="history__text"><strong class="history__key">POO:</strong> Programação Orientada a Objetos</span>
+            </li>
+            <li class="history__item history__item--2">
+              <span class="history__text"><strong class="history__key history__key--bright">OOP:</strong> Object-Oriented Programming</span>
+            </li>
+            <li class="history__item history__item--3">
+              <span class="history__text"><strong class="history__key">1ª linguagem:</strong> Simula 67 <span class="history__year">(1967)</span></span>
+            </li>
+            <li class="history__item history__item--4">
+              <span class="history__text"><strong class="history__key">1ª linguagem <em class="history__em">mainstream</em>:</strong> C++ <span class="history__year">(1985)</span></span>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>3/21</span>
+        </footer>
+      </section>
+
+      <!-- Slide 4 — O que temos nos objetos -->
+      <section class="slide slide--history" data-slide="4" data-type="questions" data-steps="3" data-step="0" aria-label="O que temos nos objetos">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>POO</p>
+            <h2 class="history__title">O que temos nos <span class="history__title-accent">objetos</span></h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list" aria-live="polite">
+            <li class="history__item history__item--1">
+              <span class="history__text">As <strong class="history__key">características</strong> chamamos de <strong class="history__key">Atributos</strong></span>
+            </li>
+            <li class="history__item history__item--4">
+              <span class="history__text">Os <strong class="history__key history__key--bright">comportamentos</strong> (ou <strong class="history__key history__key--bright">habilidades</strong>) chamamos de <strong class="history__key history__key--bright">Métodos</strong></span>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>4/21</span>
+        </footer>
+      </section>
+
+      <!-- Slide 5 — Atributos: exemplos -->
+      <section class="slide slide--attrs" data-slide="5" data-type="questions" data-steps="5" data-step="0" aria-label="Atributos: exemplos">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>POO</p>
+            <h2 class="attrs__title">Exemplos de <span class="attrs__title-accent">Atributos</span></h2>
+          </div>
+        </header>
+
+        <div class="attrs">
+          <figure class="attrs__figure">
+            <img class="attrs__img" src="assets/planta-pvz.svg" width="680" height="680"
+                 alt="Ilustração em SVG de uma planta do jogo Plants vs. Zombies: cabeça verde arredondada com bico que dispara ervilhas, caule e folhas sobre um monte de grama, com sol e ervilhas voando.">
+            <figcaption class="attrs__caption">Planta do jogo <strong>Plants vs. Zombies</strong></figcaption>
+          </figure>
+
+          <div class="attrs__panel">
+            <p class="attrs__label">Atributos da planta</p>
+            <ul class="attrs__list" aria-live="polite">
+              <li class="attrs__item attrs__item--1">Formato</li>
+              <li class="attrs__item attrs__item--2">Preço</li>
+              <li class="attrs__item attrs__item--3">Força do tiro</li>
+              <li class="attrs__item attrs__item--4">Resistência</li>
+            </ul>
+          </div>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>5/21</span>
+        </footer>
+      </section>
+
+      <!-- Slide 6 — Exemplos de métodos -->
+      <section class="slide slide--attrs" data-slide="6" data-type="questions" data-steps="5" data-step="0" aria-label="Exemplos de métodos">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>POO</p>
+            <h2 class="attrs__title">Exemplos de <span class="attrs__title-accent">Métodos</span></h2>
+          </div>
+        </header>
+
+        <div class="attrs">
+          <figure class="attrs__figure">
+            <img class="attrs__img" src="assets/zumbi-pvz.svg" width="680" height="680"
+                 alt="Ilustração em SVG de um zumbi do jogo Plants vs. Zombies: pele acinzentada, olhos esbugalhados, boca aberta com dentes amarelados, paletó cinza, gravata vermelha, calça azul e braços esticados para a frente, sobre um monte de grama.">
+            <figcaption class="attrs__caption">Zumbi do jogo <strong>Plants vs. Zombies</strong></figcaption>
+          </figure>
+
+          <div class="attrs__panel">
+            <p class="attrs__label">Métodos do zumbi</p>
+            <ul class="attrs__list" aria-live="polite">
+              <li class="attrs__item attrs__item--1">Caminhar</li>
+              <li class="attrs__item attrs__item--2">Morder</li>
+              <li class="attrs__item attrs__item--3">Fazer barulho</li>
+              <li class="attrs__item attrs__item--4">Morrer</li>
+            </ul>
+          </div>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>6/21</span>
+        </footer>
+      </section>
+
+      <!-- Slide 7 — Onde definimos métodos e atributos? -->
+      <section class="slide slide--history" data-slide="7" data-type="content" aria-label="Onde definimos métodos e atributos?">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>POO</p>
+            <h2 class="history__title">Onde definimos <span class="history__title-accent">Métodos e Atributos</span>?</h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list">
+            <li class="history__item history__item--1">
+              <span class="history__text">São definidos numa <strong class="history__key">Classe</strong></span>
+            </li>
+            <li class="history__item history__item--4">
+              <span class="history__text">É como se fosse um <strong class="history__key history__key--bright history__em">contrato</strong> ou definição para objetos</span>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>7/21</span>
+        </footer>
+      </section>
+
+      <!-- Slide 8 — Exemplo de classe -->
+      <section class="slide slide--code" data-slide="8" data-type="content" aria-label="Exemplo de classe">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>POO</p>
+            <h2 class="attrs__title">Exemplo de <span class="attrs__title-accent">Classe</span></h2>
+          </div>
+        </header>
+
+        <div class="code-wrap">
+          <pre class="code" aria-label="Código Java da classe Planta"><code><span class="tok-k">class</span> Planta {
+  <span class="tok-t">String</span> formato;
+  <span class="tok-t">Double</span> preco;
+  <span class="tok-t">Integer</span> forcaTiro;
+  <span class="tok-t">Integer</span> resistencia;
+
+  <span class="tok-k">void</span> atacar() {
+    <span class="tok-c">// código da ação de atacar</span>
+  }
+
+  <span class="tok-k">void</span> morrer() {
+    <span class="tok-c">// código da ação de morrer</span>
+  }
+}</code></pre>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>8/21</span>
+        </footer>
+      </section>
+
+      <!-- Slide 9 — Como modelar uma classe sem código? -->
+      <section class="slide slide--model" data-slide="9" data-type="questions" data-steps="3" data-step="0" aria-label="Como modelar uma classe sem código?">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>POO</p>
+            <h2 class="attrs__title">Como modelar uma classe <span class="attrs__title-accent">sem código</span>?</h2>
+          </div>
+        </header>
+
+        <div class="model">
+          <div class="model__panel">
+            <p class="model__lead"><strong class="history__key">Diagrama de Classes</strong> da <strong class="history__key history__key--bright">UML</strong></p>
+            <p class="model__note">(spoiler da disciplina Engenharia de Software, do 3º período)</p>
+          </div>
+
+          <figure class="model__figure">
+            <img class="model__img" src="assets/diagrama-planta.svg" width="640" height="520"
+                 alt="Diagrama de classes UML da classe Planta: atributos privados formato (String), preco (Double), forcaTiro (Integer) e resistencia (Integer); métodos públicos atacar() e morrer().">
+          </figure>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>9/21</span>
+        </footer>
+      </section>
+
+      <!-- Slide 10 — Entenderam mesmo? -->
+      <section class="slide slide--history" data-slide="10" data-type="questions" data-steps="2" data-step="0" aria-label="Entenderam mesmo?">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>POO</p>
+            <h2 class="history__title">Entenderam <span class="history__title-accent">mesmo</span>? 🤓</h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list" aria-live="polite">
+            <li class="history__item history__item--1">
+              <span class="history__text">Vamos para um <em class="history__em">quiz</em> no <strong class="history__key">Kahoot</strong>!</span>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>10/21</span>
+        </footer>
+      </section>
+
+      <!-- Slide 11 — Exemplo de POO -->
+      <section class="slide slide--history" data-slide="11" data-type="content" aria-label="Exemplo de POO">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>POO</p>
+            <h2 class="history__title">Exemplo de <span class="history__title-accent">POO</span></h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list">
+            <li class="history__item history__item--1">
+              <span class="history__text"><a class="deck-link" href="http://localhost:9999/" target="_blank" rel="noopener noreferrer">Exemplo</a> com barras de progresso</span>
+            </li>
+          </ol>
+          <p class="history__note">(Código disponível no portal)</p>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>11/21</span>
+        </footer>
+      </section>
+
+      <!-- Slide 12 — Instâncias -->
+      <section class="slide slide--history slide--instances" data-slide="12" data-type="questions" data-steps="5" data-step="0" aria-label="Instâncias">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>POO</p>
+            <h2 class="history__title">Instâncias</h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list" aria-live="polite">
+            <li class="history__item history__item--1">
+              <div class="history__text">
+                Um objeto de uma classe pode ser chamado de <strong class="history__key">Instância</strong>
+                <ul class="history__sub">
+                  <li>cada <em class="history__em">planta</em> no jogo é uma <strong class="history__key">instância</strong> da classe <code class="inline-code">Planta</code></li>
+                  <li>cada <em class="history__em">barra de progresso</em> no site é uma <strong class="history__key">instância</strong> da classe <code class="inline-code">BarraProgresso</code></li>
+                </ul>
+              </div>
+            </li>
+            <li class="history__item history__item--4">
+              <div class="history__text">
+                Podem ser <strong class="history__key">instanciadas</strong> quantas <strong class="history__key">instâncias</strong> de uma classe forem necessárias
+                <p class="history__aside">(várias plantas, vários zumbis, várias barras de progresso...)</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>12/21</span>
+        </footer>
+      </section>
+
+      <!-- Slide 13 — Interação entre Objetos -->
+      <section class="slide slide--history" data-slide="13" data-type="questions" data-steps="2" data-step="0" aria-label="Interação entre Objetos">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>POO</p>
+            <h2 class="history__title">Interação entre <span class="history__title-accent">Objetos</span></h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list" aria-live="polite">
+            <li class="history__item history__item--1">
+              <div class="history__text">
+                Os objetos se comunicam por meio de <strong class="history__key">troca de mensagens</strong>
+                <p class="history__aside">(na prática é quando os objetos invocam métodos uns dos outros)</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>13/21</span>
+        </footer>
+      </section>
+
+      <!-- Slide 14 — Entenderam mesmo? (continuação do quiz) -->
+      <section class="slide slide--history" data-slide="14" data-type="content" aria-label="Entenderam mesmo?">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>POO</p>
+            <h2 class="history__title">Entenderam <span class="history__title-accent">mesmo</span>? 🤓</h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list">
+            <li class="history__item history__item--1">
+              <span class="history__text">Continuando o <em class="history__em">quiz</em> no <strong class="history__key">Kahoot</strong></span>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>14/21</span>
+        </footer>
+      </section>
+
+      <!-- Slide 15 — Podcast com o criador da C -->
+      <section class="slide slide--podcast" data-slide="15" data-type="questions" data-steps="2" data-step="0" aria-label="Podcast com o criador da C">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>POO</p>
+            <h2 class="history__title">Podcast com o <span class="history__title-accent">criador da C</span></h2>
+          </div>
+        </header>
+
+        <div class="podcast">
+          <div class="podcast__panel">
+            <p class="podcast__lead">Corte da entrevista 🎤 com <em class="history__em">Dennis Ritchie</em> no <br><strong class="history__key">Café com teu Python</strong></p>
+          </div>
+
+          <figure class="podcast__figure">
+            <video class="podcast__video" data-slide-video data-play-at-step="1" src="assets/entrevista-completa.mp4"
+                   controls playsinline preload="metadata"
+                   aria-label="Corte da entrevista com Dennis Ritchie no podcast Café com teu Py"></video>
+          </figure>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>15/21</span>
+        </footer>
+      </section>
+
+      <!-- Slide 16 — Linguagens POO -->
+      <section class="slide slide--languages" data-slide="16" data-type="questions" data-steps="2" data-step="0" aria-label="Linguagens POO">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>POO</p>
+            <h2 class="history__title">Linguagens <span class="history__title-accent">POO</span></h2>
+          </div>
+        </header>
+
+        <div class="languages">
+          <p class="languages__lead">Algumas linguagens relevantes que implementam <strong class="history__key">POO</strong></p>
+          <ul class="languages__list" aria-live="polite">
+            <li class="languages__item languages__item--1">
+              <span class="languages__name">Java</span>
+              <img class="languages__logo" src="assets/logos/java.svg" width="128" height="128" alt="">
+            </li>
+            <li class="languages__item languages__item--2">
+              <span class="languages__name">Python</span>
+              <img class="languages__logo" src="assets/logos/python.svg" width="128" height="128" alt="">
+            </li>
+            <li class="languages__item languages__item--3">
+              <span class="languages__name">C++</span>
+              <img class="languages__logo" src="assets/logos/cpp.svg" width="128" height="128" alt="">
+            </li>
+            <li class="languages__item languages__item--4">
+              <span class="languages__name">TypeScript</span>
+              <img class="languages__logo" src="assets/logos/typescript.svg" width="128" height="128" alt="">
+            </li>
+            <li class="languages__item languages__item--5">
+              <span class="languages__name">JavaScript</span>
+              <img class="languages__logo" src="assets/logos/javascript.svg" width="128" height="128" alt="">
+            </li>
+            <li class="languages__item languages__item--6">
+              <span class="languages__name">C#</span>
+              <img class="languages__logo" src="assets/logos/csharp.svg" width="128" height="128" alt="">
+            </li>
+            <li class="languages__item languages__item--7">
+              <span class="languages__name">Kotlin</span>
+              <img class="languages__logo" src="assets/logos/kotlin.svg" width="128" height="128" alt="">
+            </li>
+            <li class="languages__item languages__item--8">
+              <span class="languages__name">Swift</span>
+              <img class="languages__logo" src="assets/logos/swift.svg" width="128" height="128" alt="">
+            </li>
+          </ul>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>16/21</span>
+        </footer>
+      </section>
+
+      <!-- Slide 17 — Recomendações de livros -->
+      <section class="slide slide--history" data-slide="17" data-type="content" aria-label="Recomendações de livros">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>POO</p>
+            <h2 class="history__title">Recomendações de <span class="history__title-accent">livros</span></h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list">
+            <li class="history__item history__item--1">
+              <span class="history__text">Lista completa no portal do aluno</span>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>17/21</span>
+        </footer>
+      </section>
+
+      <!-- Slide 18 — Atividade prática de POO -->
+      <section class="slide slide--history" data-slide="18" data-type="content" aria-label="Atividade prática de POO">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>POO</p>
+            <h2 class="history__title">Atividade prática de <span class="history__title-accent">POO</span></h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list">
+            <li class="history__item history__item--1">
+              <div class="history__text">
+                Projeto para as próximas aulas (detalhes e backlog no portal)
+                <ul class="history__sub">
+                  <li><strong class="history__key">2</strong> sprints com sprint review ao final</li>
+                  <li>Grupos de <strong class="history__key">3</strong> a <strong class="history__key">5</strong> pessoas</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>18/21</span>
+        </footer>
+      </section>
+
+      <!-- Slide 19 — E o quiz? -->
+      <section class="slide slide--history" data-slide="19" data-type="content" aria-label="E o quiz?">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>POO</p>
+            <h2 class="history__title">E o <span class="history__title-accent">quiz</span>?</h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list">
+            <li class="history__item history__item--1">
+              <span class="history__text">Resultado do quiz 🏆️</span>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>19/21</span>
+        </footer>
+      </section>
+
+      <!-- Slide 20 — A seguir -->
+      <section class="slide slide--history" data-slide="20" data-type="content" aria-label="A seguir">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>POO</p>
+            <h2 class="history__title">A <span class="history__title-accent">seguir</span></h2>
+          </div>
+        </header>
+
+        <div class="history">
+          <ol class="history__list">
+            <li class="history__item history__item--1">
+              <div class="history__text">
+                Na próxima aula...
+                <ul class="history__sub">
+                  <li>Os 4 pilares da <strong class="history__key">POO</strong></li>
+                  <li>Exemplos práticos com <code class="inline-code">Java</code></li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>20/21</span>
+        </footer>
+      </section>
+
+      <!-- Slide 20 — Pergunta off-topic p/ o criador da C -->
+      <section class="slide slide--podcast" data-slide="21" data-type="questions" data-steps="2" data-step="0" aria-label="Pergunta off-topic para o criador da C">
+        <header class="slide__top slide__top--compact slide__top--titled">
+          <img class="brand brand--sm" src="assets/logo-faculdade.png" alt="Faculdade Sebrae" width="400" height="137">
+          <div class="slide__heading">
+            <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>POO</p>
+            <h2 class="history__title">Podcast com o <span class="history__title-accent">criador da C</span></h2>
+          </div>
+        </header>
+
+        <div class="podcast">
+          <div class="podcast__panel">
+            <p class="podcast__lead">Pergunta 🎤 off-topic <br> para <em class="history__em">Dennis Ritchie</em> no <br><strong class="history__key">Café com teu Python</strong></p>
+          </div>
+
+          <figure class="podcast__figure">
+            <video class="podcast__video" data-slide-video data-play-at-step="1" src="assets/entrevista-final.mp4"
+                   controls playsinline preload="metadata"
+                   aria-label="Corte final da entrevista com Dennis Ritchie no podcast Café com teu Python"></video>
+          </figure>
+        </div>
+
+        <footer class="slide__footer">
+          <span class="page-number" data-page-number>21/21</span>
+        </footer>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="deck.js"></script>
+</body>
+</html>

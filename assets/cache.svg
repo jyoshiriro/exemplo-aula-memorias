@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 176" width="220" height="176" role="img" aria-labelledby="cacheIconTitle cacheIconDesc">
+  <title id="cacheIconTitle">Cache</title>
+  <desc id="cacheIconDesc">Pequena ilustração em quadrinhos de blocos de cache: três cubos isométricos agrupados, dois na base e um no topo.</desc>
+
+  <g transform="translate(110 88)">
+    <g transform="translate(0 13.7)">
+      <polygon points="-26.0,-27.4 4.0,-12.2 -26.0,3.0 -56.0,-12.2" fill="#ffffff"/><polygon points="-56.0,-12.2 -26.0,3.0 -26.0,33.0 -56.0,17.8" fill="#40bbff"/><polygon points="4.0,-12.2 -26.0,3.0 -26.0,33.0 4.0,17.8" fill="#bfd2ea"/><g fill="none" stroke="#07184f" stroke-width="4.5" stroke-linejoin="round"><polygon points="-26.0,-27.4 4.0,-12.2 -26.0,3.0 -56.0,-12.2"/><polygon points="-56.0,-12.2 -26.0,3.0 -26.0,33.0 -56.0,17.8"/><polygon points="4.0,-12.2 -26.0,3.0 -26.0,33.0 4.0,17.8"/></g>
+      <polygon points="26.0,-27.4 56.0,-12.2 26.0,3.0 -4.0,-12.2" fill="#ffffff"/><polygon points="-4.0,-12.2 26.0,3.0 26.0,33.0 -4.0,17.8" fill="#40bbff"/><polygon points="56.0,-12.2 26.0,3.0 26.0,33.0 56.0,17.8" fill="#bfd2ea"/><g fill="none" stroke="#07184f" stroke-width="4.5" stroke-linejoin="round"><polygon points="26.0,-27.4 56.0,-12.2 26.0,3.0 -4.0,-12.2"/><polygon points="-4.0,-12.2 26.0,3.0 26.0,33.0 -4.0,17.8"/><polygon points="56.0,-12.2 26.0,3.0 26.0,33.0 56.0,17.8"/></g>
+      <polygon points="0.0,-60.4 30.0,-45.2 0.0,-30.0 -30.0,-45.2" fill="#ffffff"/><polygon points="-30.0,-45.2 0.0,-30.0 0.0,0.0 -30.0,-15.2" fill="#40bbff"/><polygon points="30.0,-45.2 0.0,-30.0 0.0,0.0 30.0,-15.2" fill="#bfd2ea"/><g fill="none" stroke="#07184f" stroke-width="4.5" stroke-linejoin="round"><polygon points="0.0,-60.4 30.0,-45.2 0.0,-30.0 -30.0,-45.2"/><polygon points="-30.0,-45.2 0.0,-30.0 0.0,0.0 -30.0,-15.2"/><polygon points="30.0,-45.2 0.0,-30.0 0.0,0.0 30.0,-15.2"/></g>
+    </g>
+  </g>
+</svg>
